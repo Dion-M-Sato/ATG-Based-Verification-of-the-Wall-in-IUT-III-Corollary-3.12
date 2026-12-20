@@ -2,7 +2,7 @@
 
 This project investigates whether Arithmetic Tensor Geometry (ATG) can provide an independent mathematical framework for analyzing the inequality associated with the wall in Corollary 3.12 of Inter-universal Teichmüller Theory (IUT) III.
 
-The starting point is the restricted model implemented in the [LANA IUT repository](https://github.com/lana-agents/iut), specifically the proposition `Wall.SSIneq`. The project aims to construct a mathematically justified translation into ATG and determine whether the translated inequality holds on the corresponding admissible domain. Its primary deliverable will be a Lean formal proof of the resulting theorem or a formal proof of a counterexample, including the correspondence needed to transfer the conclusion to the restricted model. Its conclusions will be limited to the precise model and assumptions established during the investigation.
+The starting point is the restricted model implemented in the [LANA IUT repository](https://github.com/lana-agents/iut), specifically the proposition `Wall.SSIneq`. The project aims to construct a mathematically justified translation into ATG and determine whether the translated inequality holds for all ATG data arising from the restricted LANA model. Its primary deliverable will be a Lean formal proof of the resulting theorem or a formal proof of a counterexample, including the correspondence needed to transfer the conclusion to the restricted model. Its conclusions will be limited to the precise model and assumptions established during the investigation.
 
 ## Mathematical objective
 
