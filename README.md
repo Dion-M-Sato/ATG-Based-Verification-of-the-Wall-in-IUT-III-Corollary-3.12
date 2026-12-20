@@ -8,7 +8,7 @@ The starting point is the restricted model implemented in the [LANA IUT reposito
 
 ## Mathematical objective
 
-The provisional target, subject to confirmation against the pinned definitions, is
+The provisional target, subject to confirmation against the pinned definitions, is LANA's [`Wall.SSIneq`](https://github.com/lana-agents/iut/blob/5594945af112fe6adbd1de38469798ebf3637761/Iut/Wall/MultiContainer.lean#L83-L89),
 
 $$
 (s-1)a(D) \leq V(D),
@@ -16,7 +16,17 @@ $$
 \qquad n=\frac{\ell-1}{2},
 $$
 
-where $a(D)=|\log q|$ and $V(D)$ is the log-volume of $\mathrm{hull}(VC(I))$ under the model's normalization. The data $D$ must satisfy the model's admissibility conditions.
+Here $\ell$ is a prime with $\ell\geq 5$ satisfying the additional representation and coprimality conditions in LANA's [`AdmissiblePrimeData`](https://github.com/lana-agents/iut/blob/5594945af112fe6adbd1de38469798ebf3637761/Iut/Cor312/ThetaData/AdmissiblePrime.lean#L107-L156). See also the definitions of [`nC`](https://github.com/lana-agents/iut/blob/5594945af112fe6adbd1de38469798ebf3637761/Iut/Wall/Rss.lean#L302-L308) and [`sFactor`](https://github.com/lana-agents/iut/blob/5594945af112fe6adbd1de38469798ebf3637761/Iut/Wall/Pilots.lean#L52-L55).
+
+In LANA's normalization,
+
+$$
+a(D)=|\log q|=\frac{\log q}{2\ell},
+$$
+
+where $\log q$ is the normalized arithmetic degree of the $q$-divisor of the initial theta data, computed as a weighted sum over the bad places. See [`QPilotData.logQ` and `QPilotData.absLogQ`](https://github.com/lana-agents/iut/blob/5594945af112fe6adbd1de38469798ebf3637761/Iut/Cor312/LeftHandSide.lean#L78-L88).
+
+The quantity $V(D)$ is the procession-normalized log-volume of the holomorphic hull $\mathrm{hull}(VC(I))$, as specified by [`logVol` and `hullOf`](https://github.com/lana-agents/iut/blob/5594945af112fe6adbd1de38469798ebf3637761/Iut/Wall/Rss.lean#L322-L329). The data $D$ must satisfy the model's admissibility conditions.
 
 The proposed method is to define a map $\Phi$ from the admissible data into an ATG domain, together with independently defined quantities $A$ and $B$. An exact correspondence with the two sides of the inequality, a sign-preserving relation between their differences, or a suitable one-sided bound would establish which conclusions can be transferred between the two formulations.
 
