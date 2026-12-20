@@ -14,7 +14,7 @@ $$
 \qquad n=\frac{\ell-1}{2},
 $$
 
-where $a(D)=|\log q|$ and $V(D)$ is the log-volume of $\operatorname{hull}(VC(I))$ under the model's normalization. The data $D$ must satisfy the model's admissibility conditions.
+where $a(D)=|\log q|$ and $V(D)$ is the log-volume of $\mathrm{hull}(VC(I))$ under the model's normalization. The data $D$ must satisfy the model's admissibility conditions.
 
 The proposed method is to define a map $\Phi$ from the admissible data into an ATG domain, together with independently defined quantities $A$ and $B$. An exact correspondence with the two sides of the inequality, a sign-preserving relation between their differences, or a suitable one-sided bound would establish which conclusions can be transferred between the two formulations.
 
