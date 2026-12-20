@@ -1,0 +1,3 @@
+name	url	path	commit_sha	verified_at_utc	checkout
+lana-iut	https://github.com/lana-agents/iut.git	sources/lana-iut	5594945af112fe6adbd1de38469798ebf3637761	2026-12-20T14:53:53Z	detached
+openai-math	https://github.com/openai/math.git	sources/openai-math	25d68c071b4859f800ddbe07a3d51f37830104d2	2026-12-20T14:53:53Z	detached

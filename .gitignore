@@ -1,0 +1,15 @@
+/sources/
+/AGENTS.md
+/RESEARCH_PROTOCOL.md
+/rust-toolchain.toml
+/.venv/
+/.rustup/
+/.cargo/
+/.rustup-installer/
+/target/
+/.yomiyasu/
+/.env
+/.env.*
+__pycache__/
+*.py[cod]
+.DS_Store
