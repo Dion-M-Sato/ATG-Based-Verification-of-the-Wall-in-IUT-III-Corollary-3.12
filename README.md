@@ -4,6 +4,8 @@ This project investigates whether Arithmetic Tensor Geometry (ATG) can provide a
 
 The starting point is the restricted model implemented in the [LANA IUT repository](https://github.com/lana-agents/iut), specifically the proposition `Wall.SSIneq`. The project aims to construct a mathematically justified translation into ATG and determine whether the translated inequality holds for all ATG data arising from the restricted LANA model. Its primary deliverable will be a Lean formal proof of the resulting theorem or a formal proof of a counterexample, including the correspondence needed to transfer the conclusion to the restricted model. Its conclusions will be limited to the precise model and assumptions established during the investigation.
 
+> **Scope of the project.** The sole aim of this project is to explore whether the mathematical content associated with Corollary 3.12 can be reconstructed in an alternative mathematical framework, within the scope of the restricted model. The project takes no position on the correctness of the proofs presented in IUT.
+
 ## Mathematical objective
 
 The provisional target, subject to confirmation against the pinned definitions, is
