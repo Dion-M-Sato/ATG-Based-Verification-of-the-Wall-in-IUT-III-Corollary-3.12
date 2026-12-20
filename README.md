@@ -2,7 +2,7 @@
 
 This project investigates whether Arithmetic Tensor Geometry (ATG) can provide an independent mathematical framework for analyzing the inequality associated with the wall in Corollary 3.12 of Inter-universal Teichmüller Theory (IUT) III.
 
-The starting point is the restricted model implemented in the [LANA IUT repository](https://github.com/lana-agents/iut), specifically the proposition `Wall.SSIneq`. The project aims to construct a mathematically justified translation into ATG and determine whether the translated inequality holds on the corresponding admissible domain. Its conclusions will be limited to the precise model and assumptions established during the investigation.
+The starting point is the restricted model implemented in the [LANA IUT repository](https://github.com/lana-agents/iut), specifically the proposition `Wall.SSIneq`. The project aims to construct a mathematically justified translation into ATG and determine whether the translated inequality holds on the corresponding admissible domain. Its primary deliverable will be a Lean formal proof of the resulting theorem or a formal proof of a counterexample, including the correspondence needed to transfer the conclusion to the restricted model. Its conclusions will be limited to the precise model and assumptions established during the investigation.
 
 ## Mathematical objective
 
@@ -26,20 +26,31 @@ The investigation has yet to establish that correspondence or prove or refute th
 | --- | --- |
 | S00 | Prepare a reproducible research environment and pin the reference sources. |
 | S01 | Establish the exact target, admissible data, definitions, and normalizations from the references. |
-| S02 | Design the ATG translation and enumerate the required mathematical lemmas. |
-| S03 | Establish the correspondence for the left-hand side through local valuations, norms, and scaling. |
-| S04 | Investigate the correspondence for the hull and its log-volume, including applicable group actions and bounds. |
-| S05 | Establish the global correspondence and fix the precise ATG proposition and its hypotheses. |
-| S06 | Search for admissible counterexamples and attempt a mathematical proof. Record exact inputs and certificates. |
-| S07 | Independently review the arguments and calculations and document reproducibility. |
+| S02 | Design the ATG translation, enumerate the proof obligations, and establish a version-pinned Lean project. |
+| S03 | Formalize the left-hand correspondence through local valuations, norms, and scaling in Lean. |
+| S04 | Formalize the required correspondence for the hull and its log-volume in Lean, including applicable group actions and bounds. |
+| S05 | Formalize the global correspondence and fix the precise ATG proposition and its hypotheses in Lean. |
+| S06 | Explore admissible counterexamples with Rust and construct the final theorem or formal counterexample in Lean. |
+| S07 | Independently rebuild the Lean project, audit its axioms and assumptions, and verify reproducibility. |
 
-Each stage will record its assumptions, results, unresolved obligations, and computational evidence. Conclusions will be classified as proved, refuted, conditional, or unresolved according to the evidence and the established domain of the proposition.
+Each stage will record its assumptions, results, unresolved obligations, and computational evidence. Conclusions will be classified as proved, refuted, conditional, or unresolved based on the formal proof and its hypotheses. Conditional results must state their additional assumptions explicitly.
+
+## Primary deliverable
+
+The final Lean project, planned for `proofs/lean/`, will contain:
+
+- Formal definitions of the admissible data, the ATG quantities, and the translation map.
+- Machine-checked lemmas establishing the local and global correspondence.
+- A machine-checked theorem establishing the precise target inequality, or a formal counterexample with a proof of admissibility and of the negated inequality.
+- A pinned Lean toolchain, Lake configuration, dependency revisions, and reproducible build instructions.
+
+The final theorem and its dependencies must be free of `sorry`, `admit`, and unjustified additional axioms. Any reliance on unproved mathematical results must be made explicit as a hypothesis and reported as conditional. The final review will include a clean build and an axiom audit using `#print axioms`.
 
 ## Computational approach
 
-Rust is the primary language for computational experiments involving integer matrices, valuations, and tensors. Integer overflow must be handled explicitly. Arbitrary-precision integer or rational arithmetic and rigorous interval bounds will be used where required for exact sign decisions. Python or SageMath will provide independent cross-checks of candidate results. Lean may be used to verify selected lemmas where feasible.
+Rust will support the formalization through exploratory computations, counterexample searches, and independent numerical and exact-arithmetic checks involving integer matrices, valuations, and tensors. Integer overflow must be handled explicitly. Arbitrary-precision integer or rational arithmetic and rigorous interval bounds will be used where required for exact sign decisions. Python or SageMath may provide further independent cross-checks. Any computational certificate used by the final formal proof must be justified within Lean.
 
-The initial environment uses Rust 1.100.1 and Python 3.14.4. Both have passed basic computational smoke tests. Dependencies, source versions, experiment parameters, and reproducibility instructions will be recorded as the work progresses.
+The initial environment uses Rust 1.100.1 and Python 3.14.4. Both have passed basic computational smoke tests. The Lean toolchain and its dependencies will be established and pinned during S02. Dependencies, source versions, experiment parameters, and reproducibility instructions will be recorded as the work progresses.
 
 ## Reference sources
 
@@ -54,4 +65,4 @@ See [the source inventory](docs/SOURCES.md) and [source lock](research/sources.l
 
 ## Current status
 
-**S00 complete.** The research environment and pinned reference sources are ready. S01, which establishes the mathematical target and definitions, is the next research stage.
+**S00 complete.** The initial computational environment and pinned reference sources are ready. S01, which establishes the mathematical target and definitions, is the next research stage. The final Lean proof remains a planned deliverable.
