@@ -75,6 +75,12 @@ The initial environment uses Rust 1.100.1 and Python 3.14.4. Both have passed ba
 
 The primary ATG reference is [*Simultaneous Adelic Comparison and Arithmetic Tensor Geometry* (December 14, 2026)](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026). The December 11, 2026, [*Arithmetic Tensor Geometry*](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026) preprint is a supplementary reference.
 
+### Related work on multiplicative and additive structures
+
+The December 20, 2026 manuscript by Shinichi Mochizuki and Shota Tsujimura draws a parallel between the role of additive geometry in classical L-function theory and the relationship between multiplicative and additive line bundles in IUT. Its cited passages in IUT III connect this relationship to the degree estimates underlying Corollary 3.12. See [Remark 6.4.1 of the new manuscript](https://www.kurims.kyoto-u.ac.jp/~motizuki/Topics%20surrounding%20the%20arithmeticity%20of%20the%20Grothendieck-Teichmuller%20group.pdf#page=88) and [IUT III, Remark 3.10.1 (iii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=150).
+
+For this project, these references inform the design of the ATG translation in S02, the treatment of admissible transformations and holomorphic hulls in S04, and the preservation of arithmetic degrees and control of local-to-global scaling in S05. They motivate checks on the existing correspondence obligations. The new manuscript's Theorem 6.4 (iv) assumes nonvanishing and finiteness of the relevant L-functions at $s=1$. Obtaining an ATG bound for the target inequality remains an open research obligation. The project continues to address the restricted LANA model and retains its stated scope regarding IUT.
+
 See [the source inventory](docs/SOURCES.md) and [source lock](research/sources.lock) for specific files and repository revisions.
 
 ## Current status
