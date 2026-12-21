@@ -56,6 +56,8 @@ The final Lean project, planned for `proofs/lean/`, will contain:
 - A machine-checked theorem establishing the precise target inequality, or a formal counterexample with a proof of admissibility and of the negated inequality.
 - A pinned Lean toolchain, Lake configuration, dependency revisions, and reproducible build instructions.
 
+**Use of mathlib.** Before writing definitions, theorem statements, or proofs, the project will search mathlib for applicable declarations and reuse them directly whenever their types, hypotheses, and conclusions match. Project-specific statements and proofs will build on existing mathlib definitions, theorems, and lemmas wherever possible. The mathlib revision will be pinned in S02 for compatibility with the Lean toolchain and LANA dependencies, and the resulting formalization will be checked in that environment.
+
 The final theorem and its dependencies must be free of `sorry`, `admit`, and unjustified additional axioms. Any reliance on unproved mathematical results must be made explicit as a hypothesis and reported as conditional. The final review will include a clean build and an axiom audit using `#print axioms`.
 
 ## Computational approach
