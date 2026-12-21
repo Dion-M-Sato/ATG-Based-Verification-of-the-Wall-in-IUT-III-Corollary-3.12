@@ -1,13 +1,13 @@
-# 研究の進行状況
+# Research status
 
-- 計画書 `RESEARCH_PROTOCOL.md` v0.3（Leanによる形式証明を主成果物とする）
-- 最終完了段階 S00（環境構築・参照版の固定）
-- 次の段階 S01（検証対象・定義の抽出）
-- 現在の状態 S01の開始承認待ち
-- 数学的な結論 未判定
+- Protocol — `RESEARCH_PROTOCOL.md` v0.3. The primary deliverable is a formal proof in Lean.
+- Last completed stage — S00 (environment setup and source pinning)
+- Current stage — S01 (identifying the target and its definitions)
+- Progress — Step 1 is complete. Steps 2–5 await approval.
+- Mathematical conclusion — Undetermined
 
-| 段階 | 状態 | 報告 |
+| Stage | Status | Report |
 | --- | --- | --- |
-| S00 | 完了 | [S00.md](S00.md) |
-| S01 | 承認待ち | |
-| S02〜S09 | 未着手 | |
+| S00 | Complete | [S00.md](S00.md) |
+| S01 | Only step 1 complete | [S01.md](S01.md) |
+| S02–S09 | Pending | |

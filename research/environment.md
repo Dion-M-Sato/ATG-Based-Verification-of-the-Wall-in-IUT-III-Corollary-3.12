@@ -1,30 +1,30 @@
-# S00 研究環境
+# S00 research environment
 
-確認日 2026-12-20（UTC）
+Checked on 2026-12-20 (UTC).
 
-## 計算資源とツール
+## Computing resources and tools
 
-作業ディレクトリは `RESEARCH_PROTOCOL.md` のあるプロジェクトルート（外部ボリューム `Transcend_rescue` 上）とする。
+The working directory is the project root containing `RESEARCH_PROTOCOL.md` on the external volume `Transcend_rescue`.
 
-| 項目 | 確認結果 |
+| Item | Result |
 | --- | --- |
-| OS | macOS 15.4.1（24E263）、Darwin 24.4.0 |
-| CPUアーキテクチャ | arm64（Darwin RELEASE_ARM64_T8103） |
-| 総メモリ | 16 GiB（`memory_pressure -Q`） |
-| メモリ空き割合 | 確認時37%（`memory_pressure -Q`） |
-| ディスク | 容量1.8 TiB、確認時空き1.2 TiB（`df -h .`） |
+| OS | macOS 15.4.1 (24E263), Darwin 24.4.0 |
+| CPU architecture | arm64 (Darwin RELEASE_ARM64_T8103) |
+| Total memory | 16 GiB (`memory_pressure -Q`) |
+| Free memory | 37% at the time of the check (`memory_pressure -Q`) |
+| Disk | 1.8 TiB total, 1.2 TiB free at the time of the check (`df -h .`) |
 | Git | 2.26.2 |
-| Rust | 1.100.1（20ddd0171 2026-11-25） |
-| Cargo | 1.100.1（3acc79c0c 2026-11-05） |
+| Rust | 1.100.1 (20ddd0171 2026-11-25) |
+| Cargo | 1.100.1 (3acc79c0c 2026-11-05) |
 | Python | 3.14.4 |
-| Python仮想環境 | `.venv/`、Python 3.14.4、pip 26.1 |
-| SageMath | `PATH` 上に見つからない |
-| elan / Lake | `PATH` 上に見つからない |
-| GitHub CLI（gh） | `PATH` 上に見つからない |
+| Python virtual environment | `.venv/`, Python 3.14.4, pip 26.1 |
+| SageMath | Absent from `PATH` |
+| elan / Lake | Absent from `PATH` |
+| GitHub CLI (gh) | Absent from `PATH` |
 
-CPUのモデル名・コア数は、`sysctl` が権限エラーとなったため確認できなかった。
+A permission error from `sysctl` prevented verification of the CPU model and core count.
 
-## 実行した主なコマンド
+## Main commands run
 
 ```bash
 pwd
@@ -47,24 +47,24 @@ python3 -m venv .venv
 .venv/bin/python -c 'from fractions import Fraction; assert sum(range(1, 5)) == 10; print(6*7, Fraction(1, 3) + Fraction(1, 6))'
 ```
 
-`git init -b main` は Git 2.26.2 で未対応だったため、`git init` の後に `git symbolic-ref HEAD refs/heads/main` を実行した。ローカルの初期ブランチは `main`。Pythonの整数・有理数計算の出力は `42 1/2` で、アサーションも成功した。追加のPythonパッケージの導入は不要だった。
+Git 2.26.2 did not support `git init -b main`, so initialization used `git init` followed by `git symbolic-ref HEAD refs/heads/main`. The initial local branch was `main`. The Python integer and rational arithmetic test printed `42 1/2` and passed its assertion. It required no additional Python packages.
 
-初回のGit初期化と外部Gitアクセスはサンドボックスの制約により失敗した。権限のある実行でローカルGit初期化、参照リポジトリの取得を再試行した。参照版の詳細は `research/sources.lock` に記す。
+Sandbox restrictions blocked the first attempts to initialize Git and access the remote repositories. Both operations succeeded after a retry with the necessary permissions. See `research/sources.lock` for the pinned revisions.
 
-## Rustの導入と利用方法
+## Rust installation and usage
 
-ユーザーの指定を受け、研究計算の主言語をRustに変更した。公式安定版マニフェストから1.100.1を選び、`rust-toolchain.toml` で固定した。Apple Silicon向けの公式 `rustup-init` とSHA-256を取得して照合した。インストーラーのSHA-256は `217d1f3386b158fa54c14e234bf59b060abfb955d511e2603e94ace0467796f8`。ツールチェーンとCargoのキャッシュをプロジェクト内に置いた。公式手順は次の資料を参照した。
+At the user's request, Rust became the primary language for research computations. Version 1.100.1 was selected from the official stable manifest and pinned in `rust-toolchain.toml`. The official Apple Silicon `rustup-init` installer was checked against its published SHA-256 digest, `217d1f3386b158fa54c14e234bf59b060abfb955d511e2603e94ace0467796f8`. The toolchain and Cargo cache reside inside the project. The installation followed the official instructions below.
 
-- [Rustupの導入方法](https://rust-lang.github.io/rustup/installation/index.html)
-- [Rustupインストーラーの直接取得](https://rust-lang.github.io/rustup/installation/other.html)
+- [Installing Rustup](https://rust-lang.github.io/rustup/installation/index.html)
+- [Downloading the Rustup installer directly](https://rust-lang.github.io/rustup/installation/other.html)
 
-取得・照合後に実行した導入コマンド。
+The following command installed the toolchain after verification.
 
 ```bash
 RUSTUP_HOME="$PWD/.rustup" CARGO_HOME="$PWD/.cargo" ./.rustup-installer/rustup-init -y --profile minimal --no-modify-path --default-host aarch64-apple-darwin --default-toolchain 1.100.1
 ```
 
-今後はプロジェクトルートで次の環境変数を設定してRustを利用する。
+To use Rust, set the environment variables at the project root and check both versions.
 
 ```bash
 export RUSTUP_HOME="$PWD/.rustup" CARGO_HOME="$PWD/.cargo"
@@ -73,7 +73,7 @@ rustc --version
 cargo --version
 ```
 
-`rustc --version` と `cargo --version` の出力が上表のバージョンと一致した。Xcodeの開発ツールのパスは取得できた。一時ディレクトリに依存のないCargoプロジェクトを作成し、次のプログラムを `cargo run --offline --release` で実行した。
+The output of `rustc --version` and `cargo --version` matched the versions in the table. The Xcode developer tools path was available. A temporary Cargo project with no dependencies ran the following program with `cargo run --offline --release`.
 
 ```rust
 fn main() {
@@ -84,8 +84,8 @@ fn main() {
 }
 ```
 
-出力は `42`、終了コードは0であった。コンパイル時にmacOS SDKの探索で警告が出たが、ビルドと実行は成功した。計算コードが必要になった段階でCargoの依存を選定し、`Cargo.lock` を保存する。
+The program printed `42` and exited with status 0. The compiler issued a macOS SDK discovery warning, but the build and execution succeeded. Select Cargo dependencies when the computational code needs them and save `Cargo.lock`.
 
-## Leanの利用条件
+## Lean requirements
 
-LANAの `lean-toolchain` は `leanprover/lean4:v4.32.0`。`lake-manifest.json` の形式は1.2.0で、24件のパッケージ依存が記録されている。S00ではelan、Lake、SageMathの導入、依存取得、Leanのビルドを保留する。S01のソース読解は取得したファイルで行える。
+LANA's `lean-toolchain` specifies `leanprover/lean4:v4.32.0`. Its `lake-manifest.json` uses format 1.2.0 and lists 24 package dependencies. S00 deferred installation of elan, Lake, and SageMath, dependency downloads, and the Lean build. The files already available suffice for source inspection in S01.

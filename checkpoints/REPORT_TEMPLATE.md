@@ -1,22 +1,22 @@
-# 段階報告
+# Stage report
 
-- 段階ID
-- 実行日時
-- 実施の承認
-- 結果（完了 / BLOCKED / 未解決）
+- Stage ID
+- Date and time
+- Authorization and scope
+- Outcome (COMPLETE / BLOCKED / UNRESOLVED)
 
-## 実施内容と成果物
+## Work and deliverables
 
-実施した手順、成果物のパス、確認した結果を記す。
+Describe the steps taken, the paths to the deliverables, and the results verified.
 
-## 合格条件の確認
+## Acceptance criteria
 
-計画書の合格条件ごとに、確認方法と結果を記す。
+For each criterion in the protocol, describe the check and its outcome.
 
-## 未解決事項と制約
+## Open issues and limitations
 
-未実施の作業、追加仮定、エラー、証明義務などを記す。
+Record unfinished work, additional assumptions, errors, and outstanding proof obligations.
 
-## 予算と次の段階
+## Budget and next steps
 
-使用トークン数と予算を記す。正確な使用量を取得できない場合はその旨を記す。次の段階の候補と、必要な承認を記す。
+Report token usage and the budget. State whether exact usage was unavailable. Identify the proposed next stage and any approval it requires.

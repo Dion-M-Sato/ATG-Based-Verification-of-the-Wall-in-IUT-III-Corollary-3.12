@@ -1,11 +1,11 @@
 stage	budget_tokens	actual_tokens	status	note
-S00	8000	NA	COMPLETE	実際の使用トークン数は取得できなかった
-S01	15000	NA	PENDING	未着手
-S02	20000	NA	PENDING	未着手
-S03	25000	NA	PENDING	未着手
-S04	45000	NA	PENDING	未着手
-S05	25000	NA	PENDING	未着手
-S06	35000	NA	PENDING	未着手
-S07	20000	NA	PENDING	未着手
-S08	5000	NA	PENDING	未着手
-S09	2000	NA	PENDING	未着手
+S00	8000	NA	COMPLETE	Exact token usage was unavailable at the time of reporting
+S01	15000	NA	PARTIAL	Only step 1 complete. Usage was unavailable at the time of reporting. Steps 2–5 await approval.
+S02	20000	NA	PENDING	Not started
+S03	25000	NA	PENDING	Not started
+S04	45000	NA	PENDING	Not started
+S05	25000	NA	PENDING	Not started
+S06	35000	NA	PENDING	Not started
+S07	20000	NA	PENDING	Not started
+S08	5000	NA	PENDING	Not started
+S09	2000	NA	PENDING	Not started
