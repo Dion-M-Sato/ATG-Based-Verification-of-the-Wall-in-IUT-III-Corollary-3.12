@@ -8,7 +8,7 @@ The starting point is the restricted model implemented in the [LANA IUT reposito
 
 ## Mathematical objective
 
-The provisional target, subject to confirmation against the pinned definitions, is LANA's [`Wall.SSIneq`](https://github.com/lana-agents/iut/blob/5594945af112fe6adbd1de38469798ebf3637761/Iut/Wall/MultiContainer.lean#L83-L89),
+The target, fixed in S01 against the pinned definitions, is LANA's [`Wall.SSIneq`](https://github.com/lana-agents/iut/blob/5594945af112fe6adbd1de38469798ebf3637761/Iut/Wall/MultiContainer.lean#L83-L89),
 
 $$
 (s-1)a(D) \leq V(D),
@@ -85,4 +85,8 @@ See [the source inventory](docs/SOURCES.md) and [source lock](research/sources.l
 
 ## Current status
 
-**S00 complete.** The initial computational environment and pinned reference sources are ready. S01, which establishes the mathematical target and definitions, is the next research stage. The final Lean proof remains a planned deliverable.
+**S00 and S01 complete.** The reference revisions are pinned, and the mathematical target, admissible data, model, and normalizations have been fixed. See the [target statement](research/target.md), [definition and theorem inventory](research/definitions.md), and [S01 completion report](checkpoints/S01.md).
+
+**Mathematical result: unresolved.** The truth of the target inequality and the required ATG correspondence remain undetermined. Existing Lean declarations and proof bodies have been inspected at the pinned revisions. Independent Lean compilation and the transitive axiom audit remain pending. The proposed [finite hull reduction](proofs/lean/FiniteHullReduction.lean) is an uncompiled candidate proof.
+
+S02 is the next stage and awaits approval. It will design the ATG translation, specify the proof obligations, and establish a compatible pinned Lean environment. See the [research status](checkpoints/STATUS.md).

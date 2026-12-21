@@ -1,6 +1,6 @@
-stage	budget_tokens	actual_tokens	status	note
+stage	former_budget_tokens	actual_tokens	status	note
 S00	8000	NA	COMPLETE	Exact token usage was unavailable at the time of reporting
-S01	15000	NA	PARTIAL	Only step 1 complete. Usage was unavailable at the time of reporting. Steps 2–5 await approval.
+S01	15000	73511	COMPLETE	Steps 1–5 complete. actual_tokens is metered output across the five main-step turns through the step 5 report snapshot (2026-12-21T15:08:50.169Z); see S01.md for input counts and exclusions. Former budget retired; S02 awaits approval.
 S02	20000	NA	PENDING	Not started
 S03	25000	NA	PENDING	Not started
 S04	45000	NA	PENDING	Not started

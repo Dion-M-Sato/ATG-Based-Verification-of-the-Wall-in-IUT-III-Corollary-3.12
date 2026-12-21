@@ -17,6 +17,6 @@ For each criterion in the protocol, describe the check and its outcome.
 
 Record unfinished work, additional assumptions, errors, and outstanding proof obligations.
 
-## Budget and next steps
+## Next steps
 
-Report token usage and the budget. State whether exact usage was unavailable. Identify the proposed next stage and any approval it requires.
+Identify the proposed next stage and any approval it requires. Record token usage if requested, including whether exact usage was unavailable.
