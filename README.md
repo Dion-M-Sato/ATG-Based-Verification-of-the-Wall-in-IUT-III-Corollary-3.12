@@ -98,5 +98,3 @@ See [the source inventory](docs/SOURCES.md) and [source lock](research/sources.l
 Every audited declaration depends only on `propext`, `Classical.choice`, and `Quot.sound`. The audit detected no `sorryAx` or additional axioms in the final checked declarations. Seventeen LANA source modules were directly compiled using source-matched dependency caches, and 243 ATG source modules were compiled in the targeted environment. The finite hull reduction passed after correcting the direction of `Finset.sum_div` in its third proof. Full details, audited declaration names, and verification scope are in the [S01 Lean audit](checkpoints/S01_LEAN_AUDIT.md).
 
 **Mathematical result: unresolved.** The truth of the target inequality and the required ATG correspondence remain undetermined. A shared Lean environment, the correspondence proofs, and the final proof and independent review remain planned work.
-
-S02 is the next stage and awaits approval. It will design the ATG translation, specify the proof obligations, and establish a compatible pinned Lean environment. See the [research status](checkpoints/STATUS.md).
