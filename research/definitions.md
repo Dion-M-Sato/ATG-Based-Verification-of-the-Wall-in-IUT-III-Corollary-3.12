@@ -1,5 +1,7 @@
 # S01 step 1 — LANA definitions and README notation
 
+**Verification update:** The [S01 follow-up Lean audit](../checkpoints/S01_LEAN_AUDIT.md) records the subsequent compilation and transitive axiom checks of the selected LANA and ATG proof tools and the corrected `FiniteHullReduction.lean`. Descriptions of unchecked or uncompiled source in the original step records below refer to their status at those checkpoints.
+
 The [pinned LANA commit](sources.lock) is `5594945af112fe6adbd1de38469798ebf3637761`. Paths below are relative to `sources/lana-iut/Iut/`. Line numbers refer to that commit.
 
 ## The two inequalities

@@ -6,7 +6,8 @@ import Iut.Implication.Theorem110
 # Finite-place reduction of the LANA hull volume
 
 The proofs specialize existing LANA declarations at the pinned revision.
-Compilation awaits the project's pinned Lean environment.
+The three proof statements passed compilation and the transitive axiom audit
+with the pinned LANA toolchain. See `checkpoints/S01_LEAN_AUDIT.md`.
 -/
 
 namespace Iut.WallEquiv
@@ -81,7 +82,7 @@ theorem hullPacket_finite_average
   rw [hsum]
   calc
     _ = primeRadiusContribution D p * (((nC D : ℝ) + 3) / 2) := by
-      field_simp [hn] <;> ring
+      field_simp [hn]
     _ = _ := by rw [hcoef]; ring
 
 /-- Sum the reduced finite-place contribution over any finite set of primes.
@@ -92,7 +93,7 @@ theorem hullPacket_finite_average_on
     (∑ i : Fin (nC D), ∑ p ∈ P, hullPacket D i (.finite p)) / (nC D : ℝ) =
       ((D.ℓ : ℝ) + 5) / 4 * ∑ p ∈ P, primeRadiusContribution D p := by
   classical
-  rw [Finset.sum_comm, ← Finset.sum_div]
+  rw [Finset.sum_comm, Finset.sum_div]
   simp_rw [hullPacket_finite_average]
   rw [Finset.mul_sum]
 

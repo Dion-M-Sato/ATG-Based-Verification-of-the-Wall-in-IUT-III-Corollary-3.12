@@ -95,7 +95,7 @@ V(D)=\frac{\ell+5}{4}\sum_p\log p\sum_{v\in X_p}w_v\rho_{\sigma(v)}(p)+V_\infty(
 V_\infty(D)=\frac1n\sum_i H_{i,\infty}(D).
 $$
 
-The packet form is the existing source-level Lean theorem. The simplified radius formula is derived from that theorem and the product-weight identity, with the specialized Lean scripts still awaiting compilation. The finite formula covers wild primes. The optional tame simplification requires `IsTamePrime D p`. For the infinite part, the existing bound gives \(V_\infty(D)\le(\ell+5)\log(\sqrt2\pi)/4\) by normalized weighting. The paper-only exact calculation in LANA's `WallEquiv/VcI.md` and the derived average of the bound have not been independently checked in Lean. The canonical target uses the full packet formula regardless of these simplifications.
+The packet form is an existing Lean theorem. The three specialized finite-radius statements in `FiniteHullReduction.lean` passed Lean compilation and transitive axiom checking in the [S01 follow-up audit](../checkpoints/S01_LEAN_AUDIT.md). The displayed global formula combines the finite-support result with the separate infinite-place contribution. The finite formula covers wild primes. The optional tame simplification requires `IsTamePrime D p`. For the infinite part, the existing bound gives \(V_\infty(D)\le(\ell+5)\log(\sqrt2\pi)/4\) by normalized weighting. The paper-only exact calculation in LANA's `WallEquiv/VcI.md` and the derived average of the bound have not been independently checked in Lean. The canonical target uses the full packet formula regardless of these simplifications.
 
 ## Scope of the wall equivalence and of refutations
 
@@ -113,4 +113,4 @@ The ATG domain \(X\), map \(\Phi:\mathcal D_{\mathrm{adm}}\to X\), and ATG quant
 
 ## Status
 
-S01 fixes the source-defined proposition, its domain, quantifiers, normalizations and model. Its truth and the ATG correspondence remain **UNRESOLVED**. Lean compilation, imported dependency compatibility and transitive axiom checking remain pending. The scope of S01 is source analysis, and the existing candidate specialization in `proofs/lean/FiniteHullReduction.lean` is uncompiled. No new formalization of the ATG wall is introduced at this stage.
+S01 fixes the source-defined proposition, its domain, quantifiers, normalizations and model. Its truth and the ATG correspondence remain **UNRESOLVED**. The S01 follow-up independently compiled the selected proof tools in their separate pinned environments and audited their transitive dependencies. `FiniteHullReduction.lean` also passed after a proof-script correction. See [the audit report](../checkpoints/S01_LEAN_AUDIT.md). Compatibility of a shared Lean environment, the correspondence proofs, and the final theorem and its audit remain pending.
